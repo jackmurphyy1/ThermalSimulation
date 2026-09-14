@@ -1,0 +1,19 @@
+# Pinned runtime dependencies for the orchestration / post-processing
+# environment (the ordinary PyCharm virtualenv, NOT FreeCAD's interpreter).
+#
+# FreeCAD is deliberately excluded: it is installed separately and is not
+# pip-installable. The FreeCAD-bundled Gmsh and CalculiX (ccx) executables are
+# discovered at run time; see scripts/check_environment.py.
+#
+# Install:  python -m pip install -r requirements.txt
+# Versions match the verified toolchain (Python 3.9, macOS arm64).
+
+numpy==2.0.2
+scipy==1.13.1
+pandas==2.3.3
+matplotlib==3.9.4
+pydantic==2.13.4
+Pint==0.24.4
+PyYAML==6.0.3
+meshio==5.3.5
+gmsh==4.15.2

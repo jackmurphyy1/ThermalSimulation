@@ -2,9 +2,11 @@
 *
 # ...but descend into subdirectories so nested .py files are reachable
 !*/
-# keep Python sources and this ignore file
+# keep Python sources, docs, and this ignore file
 !*.py
+!*.md
 !.gitignore
+!requirements*.txt
 # never descend into the virtualenv or any installed packages
 .venv/
 **/site-packages/

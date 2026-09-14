@@ -1,0 +1,6 @@
+# Runtime dependency note:
+# - Model export requires FreeCAD's Python environment (FreeCAD + Part modules).
+# - Dry-run validation and tests run with the Python standard library only.
+
+# DXF logo import (used by dxf_logo.py to engrave AMD wordmark on the die top)
+ezdxf>=1.1
