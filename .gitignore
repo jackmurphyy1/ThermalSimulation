@@ -1,0 +1,11 @@
+# Track ONLY Python source. Ignore everything else by default.
+*
+# ...but descend into subdirectories so nested .py files are reachable
+!*/
+# keep Python sources and this ignore file
+!*.py
+!.gitignore
+# never descend into the virtualenv or any installed packages
+.venv/
+**/site-packages/
+**/__pycache__/

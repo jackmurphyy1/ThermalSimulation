@@ -1,0 +1,83 @@
+# ===== OS / editor =====
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+*.swp
+.idea/
+.vscode/
+.claude/
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# ===== FreeCAD rolling backups (autosave churn, not deliverables) =====
+*.FCBak
+*.bak
+*.FCStd1
+
+# ===== Stray / junk artifacts =====
+/import
+
+# iCloud sync conflict copies of the git pointer (we use a separate
+# git dir via GIT_DIR, so no .git file should live in the worktree).
+/.git
+/.git [0-9]*
+
+# ===== STEP/STP exports & imports (regenerable; kept out of git to stay lean) =====
+# STEP files are only used to import external parts or export to Blender;
+# not intrinsic to the FreeCAD source models. Regenerate via export_step.py.
+*.step
+*.stp
+*.STEP
+*.STP
+
+# =====================================================================
+#  GENERATED CAD / RENDER / ANIMATION ARTIFACTS  (regenerable = cache)
+# =====================================================================
+# Only SOURCE is versioned: Python scripts (the IP), curated non-
+# regenerable INPUTS (parts/<name>/inputs/, docs/ vendor parts), and the
+# SHARED component library (library/parts/*.FCStd). Anything a
+# build_*/render_*/animate_* script can recreate is a local cache and
+# must never bloat the repo. Regenerate it, or pull it from the artifact
+# store / a GitHub Release. See STRUCTURE.md.
+# NOTE: .gitignore has no inline comments -- keep patterns on their own
+# lines (a trailing "# ..." becomes part of the pattern).
+
+# -- The per-part regenerable cache: parts/<name>/_artifacts/{cad,renders,anim}
+parts/*/_artifacts/
+
+# -- Shared/3rd-party heavy assets under parts/
+parts/_textures/
+
+# -- Legacy output homes (pre-restructure; ignored so leftovers don't leak)
+/output/
+/models/
+projects/*/output/
+projects/*/renders/
+projects/_textures/
+
+# stray generated assembly at repo root (note the literal space)
+/GPU HyperCard.FCStd
+
+# -- Render scenes & images (any location) --
+*.blend
+*.blend1
+
+# -- Animation intermediates & movies (any location) --
+**/turntable_frames/
+*.mp4
+
+# -- Third-party downloaded texture packs (large + licensed) --
+projects/_textures/
+
